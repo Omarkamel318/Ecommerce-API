@@ -1,0 +1,1060 @@
+2026-07-27 08:17:10.108 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 08:17:10.221 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 08:17:10.223 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 08:17:10.223 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 08:17:10.245 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-07-27 08:17:10.256 +03:00 [INF] Applying migration '20260727051519_AddIdentity'.
+2026-07-27 08:17:10.402 +03:00 [INF] Executed DbCommand (46ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetRoles] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(256) NULL,
+    [NormalizedName] nvarchar(256) NULL,
+    [ConcurrencyStamp] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])
+);
+2026-07-27 08:17:10.407 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUsers] (
+    [Id] int NOT NULL IDENTITY,
+    [FullName] nvarchar(max) NOT NULL,
+    [UserName] nvarchar(256) NULL,
+    [NormalizedUserName] nvarchar(256) NULL,
+    [Email] nvarchar(256) NULL,
+    [NormalizedEmail] nvarchar(256) NULL,
+    [EmailConfirmed] bit NOT NULL,
+    [PasswordHash] nvarchar(max) NULL,
+    [SecurityStamp] nvarchar(max) NULL,
+    [ConcurrencyStamp] nvarchar(max) NULL,
+    [PhoneNumber] nvarchar(max) NULL,
+    [PhoneNumberConfirmed] bit NOT NULL,
+    [TwoFactorEnabled] bit NOT NULL,
+    [LockoutEnd] datetimeoffset NULL,
+    [LockoutEnabled] bit NOT NULL,
+    [AccessFailedCount] int NOT NULL,
+    CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])
+);
+2026-07-27 08:17:10.410 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetRoleClaims] (
+    [Id] int NOT NULL IDENTITY,
+    [RoleId] int NOT NULL,
+    [ClaimType] nvarchar(max) NULL,
+    [ClaimValue] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetRoleClaims] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 08:17:10.413 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserClaims] (
+    [Id] int NOT NULL IDENTITY,
+    [UserId] int NOT NULL,
+    [ClaimType] nvarchar(max) NULL,
+    [ClaimValue] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetUserClaims] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 08:17:10.418 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserLogins] (
+    [LoginProvider] nvarchar(450) NOT NULL,
+    [ProviderKey] nvarchar(450) NOT NULL,
+    [ProviderDisplayName] nvarchar(max) NULL,
+    [UserId] int NOT NULL,
+    CONSTRAINT [PK_AspNetUserLogins] PRIMARY KEY ([LoginProvider], [ProviderKey]),
+    CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 08:17:10.421 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserRoles] (
+    [UserId] int NOT NULL,
+    [RoleId] int NOT NULL,
+    CONSTRAINT [PK_AspNetUserRoles] PRIMARY KEY ([UserId], [RoleId]),
+    CONSTRAINT [FK_AspNetUserRoles_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 08:17:10.425 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserTokens] (
+    [UserId] int NOT NULL,
+    [LoginProvider] nvarchar(450) NOT NULL,
+    [Name] nvarchar(450) NOT NULL,
+    [Value] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetUserTokens] PRIMARY KEY ([UserId], [LoginProvider], [Name]),
+    CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 08:17:10.426 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);
+2026-07-27 08:17:10.430 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL;
+2026-07-27 08:17:10.432 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);
+2026-07-27 08:17:10.434 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);
+2026-07-27 08:17:10.449 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);
+2026-07-27 08:17:10.451 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);
+2026-07-27 08:17:10.452 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL;
+2026-07-27 08:17:10.470 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260727051519_AddIdentity', N'8.0.29');
+2026-07-27 08:44:42.184 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 08:44:42.222 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 08:44:42.226 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 08:44:42.228 +03:00 [INF] Hosting environment: Development
+2026-07-27 08:44:42.230 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 08:48:18.886 +03:00 [ERR] Unhandled exception on POST /api/Auth/register
+System.InvalidOperationException: Unable to resolve service for type 'ECommerce.Application.IServices.Auth.IAuthService' while attempting to activate 'ECommerce.API.Controllers.AuthController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method10(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at ECommerce.API.Middlewares.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Web Course\Projects\ECommerce\ECommerce.API\Middlewares\ExceptionHandlingMiddleware.cs:line 27
+2026-07-27 08:49:51.094 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 08:49:51.135 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 08:49:51.141 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 08:49:51.145 +03:00 [INF] Hosting environment: Development
+2026-07-27 08:49:51.146 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 08:52:42.605 +03:00 [WRN] BusinessException: Email Already Exist
+2026-07-27 08:52:42.653 +03:00 [ERR] An error occurred using the connection to database 'CoQui' on server 'DESKTOP-U2HDASP\MSSQLSERVER01'.
+2026-07-27 08:54:11.687 +03:00 [WRN] BusinessException: Email Already Exist
+2026-07-27 08:54:11.714 +03:00 [ERR] Failed executing DbCommand (35,343ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FullName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 08:54:11.774 +03:00 [ERR] An exception occurred while iterating over the results of a query for context type 'ECommerce.Infrastructure.Contexts.ApplicationDbContext'.
+System.ArgumentOutOfRangeException: The SqlDbType enumeration value, 2, is invalid. (Parameter 'SqlDbType')
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.ArgumentOutOfRangeException: The SqlDbType enumeration value, 2, is invalid. (Parameter 'SqlDbType')
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-07-27 08:57:17.345 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FullName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 08:57:49.890 +03:00 [WRN] BusinessException: Registration failed: Passwords must have at least one digit ('0'-'9').
+2026-07-27 08:58:48.425 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FullName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 08:58:52.573 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FullName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 08:58:58.170 +03:00 [WRN] BusinessException: Registration failed: Username '' is invalid, can only contain letters or digits.
+2026-07-27 09:17:08.342 +03:00 [INF] Executed DbCommand (36ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:17:08.395 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:17:08.397 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:17:08.398 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:17:08.509 +03:00 [INF] Executed DbCommand (101ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-07-27 09:17:38.375 +03:00 [INF] Executed DbCommand (45ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:17:38.424 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:17:38.425 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:17:38.426 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:17:38.437 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-07-27 09:17:38.456 +03:00 [INF] Reverting migration '20260727051519_AddIdentity'.
+2026-07-27 09:17:39.021 +03:00 [INF] Executed DbCommand (481ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetRoleClaims];
+2026-07-27 09:17:39.044 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetUserClaims];
+2026-07-27 09:17:39.047 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetUserLogins];
+2026-07-27 09:17:39.079 +03:00 [INF] Executed DbCommand (32ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetUserRoles];
+2026-07-27 09:17:39.082 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetUserTokens];
+2026-07-27 09:17:39.083 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetRoles];
+2026-07-27 09:17:39.106 +03:00 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP TABLE [AspNetUsers];
+2026-07-27 09:17:39.206 +03:00 [INF] Executed DbCommand (100ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM [__EFMigrationsHistory]
+WHERE [MigrationId] = N'20260727051519_AddIdentity';
+2026-07-27 09:18:13.990 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:18:14.036 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:18:14.045 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-07-27 09:20:01.361 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 09:20:01.542 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 09:20:01.547 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 09:20:01.554 +03:00 [INF] Hosting environment: Development
+2026-07-27 09:20:01.556 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 09:20:34.409 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:20:34.471 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:20:34.476 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-07-27 09:20:34.478 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2026-07-27 09:20:34.488 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2026-07-27 09:20:34.519 +03:00 [INF] Applying migration '20260727062024_AddIdentity'.
+2026-07-27 09:20:34.674 +03:00 [INF] Executed DbCommand (71ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetRoles] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(256) NULL,
+    [NormalizedName] nvarchar(256) NULL,
+    [ConcurrencyStamp] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])
+);
+2026-07-27 09:20:34.701 +03:00 [INF] Executed DbCommand (27ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUsers] (
+    [Id] int NOT NULL IDENTITY,
+    [UserName] nvarchar(256) NULL,
+    [NormalizedUserName] nvarchar(256) NULL,
+    [Email] nvarchar(256) NULL,
+    [NormalizedEmail] nvarchar(256) NULL,
+    [EmailConfirmed] bit NOT NULL,
+    [PasswordHash] nvarchar(max) NULL,
+    [SecurityStamp] nvarchar(max) NULL,
+    [ConcurrencyStamp] nvarchar(max) NULL,
+    [PhoneNumber] nvarchar(max) NULL,
+    [PhoneNumberConfirmed] bit NOT NULL,
+    [TwoFactorEnabled] bit NOT NULL,
+    [LockoutEnd] datetimeoffset NULL,
+    [LockoutEnabled] bit NOT NULL,
+    [AccessFailedCount] int NOT NULL,
+    CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])
+);
+2026-07-27 09:20:34.710 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetRoleClaims] (
+    [Id] int NOT NULL IDENTITY,
+    [RoleId] int NOT NULL,
+    [ClaimType] nvarchar(max) NULL,
+    [ClaimValue] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetRoleClaims] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 09:20:34.713 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserClaims] (
+    [Id] int NOT NULL IDENTITY,
+    [UserId] int NOT NULL,
+    [ClaimType] nvarchar(max) NULL,
+    [ClaimValue] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetUserClaims] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 09:20:34.715 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserLogins] (
+    [LoginProvider] nvarchar(450) NOT NULL,
+    [ProviderKey] nvarchar(450) NOT NULL,
+    [ProviderDisplayName] nvarchar(max) NULL,
+    [UserId] int NOT NULL,
+    CONSTRAINT [PK_AspNetUserLogins] PRIMARY KEY ([LoginProvider], [ProviderKey]),
+    CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 09:20:34.770 +03:00 [INF] Executed DbCommand (54ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserRoles] (
+    [UserId] int NOT NULL,
+    [RoleId] int NOT NULL,
+    CONSTRAINT [PK_AspNetUserRoles] PRIMARY KEY ([UserId], [RoleId]),
+    CONSTRAINT [FK_AspNetUserRoles_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 09:20:34.777 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [AspNetUserTokens] (
+    [UserId] int NOT NULL,
+    [LoginProvider] nvarchar(450) NOT NULL,
+    [Name] nvarchar(450) NOT NULL,
+    [Value] nvarchar(max) NULL,
+    CONSTRAINT [PK_AspNetUserTokens] PRIMARY KEY ([UserId], [LoginProvider], [Name]),
+    CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+);
+2026-07-27 09:20:34.778 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);
+2026-07-27 09:20:34.781 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL;
+2026-07-27 09:20:34.782 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);
+2026-07-27 09:20:34.783 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);
+2026-07-27 09:20:34.784 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);
+2026-07-27 09:20:34.785 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);
+2026-07-27 09:20:34.786 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL;
+2026-07-27 09:20:34.791 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260727062024_AddIdentity', N'8.0.29');
+2026-07-27 09:20:41.077 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 09:20:41.114 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 09:20:41.119 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 09:20:41.121 +03:00 [INF] Hosting environment: Development
+2026-07-27 09:20:41.122 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 09:22:22.949 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 09:22:22.992 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 09:22:23.002 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 09:22:23.006 +03:00 [INF] Hosting environment: Development
+2026-07-27 09:22:23.009 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 09:23:16.664 +03:00 [INF] Executed DbCommand (132ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:23:19.479 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:23:22.884 +03:00 [WRN] BusinessException: Registration failed: Username 'Omar Kamel' is invalid, can only contain letters or digits.
+2026-07-27 09:25:41.852 +03:00 [INF] Executed DbCommand (26ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:25:42.737 +03:00 [INF] Executed DbCommand (30ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2026-07-27 09:25:42.745 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:25:43.211 +03:00 [INF] Executed DbCommand (87ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (DbType = Boolean), @p4='?' (DbType = Boolean), @p5='?' (DbType = DateTimeOffset), @p6='?' (Size = 256), @p7='?' (Size = 256), @p8='?' (Size = 4000), @p9='?' (Size = 4000), @p10='?' (DbType = Boolean), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [AspNetUsers] ([AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13);
+2026-07-27 09:25:47.434 +03:00 [INF] Executed DbCommand (44ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2026-07-27 09:25:47.445 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2026-07-27 09:26:01.313 +03:00 [ERR] Unhandled exception on POST /api/Auth/register
+System.InvalidOperationException: Role CUSTOMER does not exist.
+   at Microsoft.AspNetCore.Identity.EntityFrameworkCore.UserStore`9.AddToRoleAsync(TUser user, String normalizedRoleName, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Identity.UserManager`1.AddToRoleAsync(TUser user, String role)
+   at ECommerce.Infrastructure.Identity.Services.AuthService.RegisterAsync(RegisterRequest request) in D:\Web Course\Projects\ECommerce\ECommerce.Infrastructure\Identity\Services\AuthService.cs:line 50
+   at ECommerce.API.Controllers.AuthController.Register(RegisterRequest request) in D:\Web Course\Projects\ECommerce\ECommerce.API\Controllers\AuthController.cs:line 32
+   at lambda_method6(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at ECommerce.API.Middlewares.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Web Course\Projects\ECommerce\ECommerce.API\Middlewares\ExceptionHandlingMiddleware.cs:line 27
+2026-07-27 09:40:02.632 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 09:40:02.734 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 09:40:02.742 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 09:40:02.747 +03:00 [INF] Hosting environment: Development
+2026-07-27 09:40:02.749 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 09:40:28.813 +03:00 [INF] Executed DbCommand (301ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:40:33.892 +03:00 [WRN] BusinessException: Email Already Exist
+2026-07-27 09:42:04.355 +03:00 [INF] Executed DbCommand (51ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:42:08.913 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2026-07-27 09:42:08.996 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:42:09.406 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (DbType = Boolean), @p4='?' (DbType = Boolean), @p5='?' (DbType = DateTimeOffset), @p6='?' (Size = 256), @p7='?' (Size = 256), @p8='?' (Size = 4000), @p9='?' (Size = 4000), @p10='?' (DbType = Boolean), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [AspNetUsers] ([AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13);
+2026-07-27 09:42:12.931 +03:00 [INF] Executed DbCommand (77ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2026-07-27 09:42:13.286 +03:00 [INF] Executed DbCommand (39ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[UserId], [a].[RoleId]
+FROM [AspNetUserRoles] AS [a]
+WHERE [a].[UserId] = @__p_0 AND [a].[RoleId] = @__p_1
+2026-07-27 09:42:13.326 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2026-07-27 09:42:13.385 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2026-07-27 09:42:13.405 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:42:13.548 +03:00 [INF] Executed DbCommand (49ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p16='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p17='?' (Size = 4000), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTimeOffset), @p8='?' (Size = 256), @p9='?' (Size = 256), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [AspNetUserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [AspNetUsers] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [Email] = @p4, [EmailConfirmed] = @p5, [LockoutEnabled] = @p6, [LockoutEnd] = @p7, [NormalizedEmail] = @p8, [NormalizedUserName] = @p9, [PasswordHash] = @p10, [PhoneNumber] = @p11, [PhoneNumberConfirmed] = @p12, [SecurityStamp] = @p13, [TwoFactorEnabled] = @p14, [UserName] = @p15
+OUTPUT 1
+WHERE [Id] = @p16 AND [ConcurrencyStamp] = @p17;
+2026-07-27 09:42:18.176 +03:00 [INF] Executed DbCommand (30ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 09:46:09.075 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:46:09.715 +03:00 [WRN] NotFoundException: Category with ID 19 is not found
+2026-07-27 09:46:34.191 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:46:34.727 +03:00 [WRN] NotFoundException: Category with ID 4 is not found
+2026-07-27 09:48:06.533 +03:00 [INF] Executed DbCommand (43ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:48:06.677 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:48:06.705 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:48:06.989 +03:00 [INF] Executed DbCommand (55ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:48:07.611 +03:00 [WRN] NotFoundException: One or more selected colors do not exist.
+2026-07-27 09:49:29.625 +03:00 [INF] Executed DbCommand (39ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:49:29.648 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:49:29.676 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:49:29.710 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:49:30.296 +03:00 [WRN] NotFoundException: One or more selected colors do not exist.
+2026-07-27 09:50:29.922 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:50:29.960 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:50:29.991 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:50:30.022 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:50:30.054 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Sizes] AS [s]
+WHERE [s].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:50:30.648 +03:00 [WRN] NotFoundException: One or more selected sizes do not exist.
+2026-07-27 09:51:50.124 +03:00 [INF] Executed DbCommand (42ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:51:50.155 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:51:50.187 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:51:50.230 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:51:50.379 +03:00 [INF] Executed DbCommand (123ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Sizes] AS [s]
+WHERE [s].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:51:51.155 +03:00 [WRN] NotFoundException: One or more selected sizes do not exist.
+2026-07-27 09:52:23.682 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:52:23.714 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:52:23.745 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:52:23.774 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:52:23.802 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Sizes] AS [s]
+WHERE [s].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:52:24.409 +03:00 [INF] Executed DbCommand (33ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 2000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Boolean), @p6='?' (Size = 200), @p7='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p8='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Products] ([CategoryId], [CreatedAt], [Description], [DiscountId], [GenderId], [IsActive], [Name], [Price], [UpdatedAt])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+2026-07-27 09:52:24.467 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[@p9='?' (DbType = Int32), @p10='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [ProductColor] ([ColorId], [productId])
+OUTPUT INSERTED.[Id]
+VALUES (@p9, @p10);
+2026-07-27 09:52:24.532 +03:00 [INF] Executed DbCommand (25ms) [Parameters=[@p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [ProductVariant] USING (
+VALUES (@p11, @p12, 0),
+(@p13, @p14, 1)) AS i ([ProductColorId], [SizeId], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([ProductColorId], [SizeId])
+VALUES (i.[ProductColorId], i.[SizeId])
+OUTPUT INSERTED.[Id], INSERTED.[StockQty], i._Position;
+2026-07-27 09:52:53.579 +03:00 [ERR] Unhandled exception on POST /api/products
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at ECommerce.Infrastructure.Storage.ImageService.SaveImageAsync(IFormFile file, String folder) in D:\Web Course\Projects\ECommerce\ECommerce.Infrastructure\Storage\ImageService.cs:line 30
+   at ECommerce.Application.Services.Products.ProductService.CreateAsync(ProductRequest request) in D:\Web Course\Projects\ECommerce\ECommerce.Application\Services\Products\ProductService.cs:line 104
+   at ECommerce.API.Controllers.ProductsController.Create(ProductRequest request) in D:\Web Course\Projects\ECommerce\ECommerce.API\Controllers\ProductsController.cs:line 38
+   at lambda_method277(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at ECommerce.API.Middlewares.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Web Course\Projects\ECommerce\ECommerce.API\Middlewares\ExceptionHandlingMiddleware.cs:line 27
+2026-07-27 09:54:38.624 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId]
+FROM [Categories] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-07-27 09:54:38.646 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__CategoryId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Categories] AS [c]
+        WHERE [c].[ParentCategoryId] = @__CategoryId_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-07-27 09:54:38.670 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [g].[Id], [g].[Name]
+FROM [Genders] AS [g]
+WHERE [g].[Id] = @__p_0
+2026-07-27 09:54:38.700 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Colors] AS [c]
+WHERE [c].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:54:38.727 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@__idList_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Sizes] AS [s]
+WHERE [s].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__idList_0) WITH ([value] int '$') AS [i]
+)
+2026-07-27 09:54:38.761 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 2000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Boolean), @p6='?' (Size = 200), @p7='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p8='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Products] ([CategoryId], [CreatedAt], [Description], [DiscountId], [GenderId], [IsActive], [Name], [Price], [UpdatedAt])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+2026-07-27 09:54:38.789 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@p9='?' (DbType = Int32), @p10='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [ProductColor] ([ColorId], [productId])
+OUTPUT INSERTED.[Id]
+VALUES (@p9, @p10);
+2026-07-27 09:54:38.827 +03:00 [INF] Executed DbCommand (21ms) [Parameters=[@p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [ProductVariant] USING (
+VALUES (@p11, @p12, 0),
+(@p13, @p14, 1)) AS i ([ProductColorId], [SizeId], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([ProductColorId], [SizeId])
+VALUES (i.[ProductColorId], i.[SizeId])
+OUTPUT INSERTED.[Id], INSERTED.[StockQty], i._Position;
+2026-07-27 09:54:39.011 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 500), @p2='?' (DbType = Boolean), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (Size = 500), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [ProductImage] USING (
+VALUES (@p0, @p1, @p2, @p3, 0),
+(@p4, @p5, @p6, @p7, 1)) AS i ([DisplayOrder], [ImageUrl], [IsPrimary], [ProductColorId], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([DisplayOrder], [ImageUrl], [IsPrimary], [ProductColorId])
+VALUES (i.[DisplayOrder], i.[ImageUrl], i.[IsPrimary], i.[ProductColorId])
+OUTPUT INSERTED.[Id], i._Position;
+2026-07-27 09:54:39.305 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-27 09:54:39.416 +03:00 [INF] Executed DbCommand (85ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [t].[Id0], [t].[Description0], [t].[ImgUrl], [t].[Name0], [t].[ParentCategoryId], [t].[Id1], [t].[Name1], [t].[Id2], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId], [t0].[Id2], [t0].[ProductColorId0], [t0].[SizeId], [t0].[StockQty], [t0].[Id00], [t0].[Name0], [t0].[SortOrder], [t].[Description1], [t].[DiscountType], [t].[EndDate], [t].[IsActive0], [t].[MaxDiscountAmount], [t].[Name2], [t].[StartDate], [t].[Value]
+FROM (
+    SELECT TOP(1) [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt], [c].[Id] AS [Id0], [c].[Description] AS [Description0], [c].[ImgUrl], [c].[Name] AS [Name0], [c].[ParentCategoryId], [g].[Id] AS [Id1], [g].[Name] AS [Name1], [d].[Id] AS [Id2], [d].[Description] AS [Description1], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value]
+    FROM [Products] AS [p]
+    INNER JOIN [Categories] AS [c] ON [p].[CategoryId] = [c].[Id]
+    LEFT JOIN [Genders] AS [g] ON [p].[GenderId] = [g].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [p].[DiscountId] = [d].[Id]
+    WHERE [p].[IsActive] = CAST(1 AS bit) AND [p].[Id] = @__id_0
+) AS [t]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [p1].[Id] AS [Id1], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId], [t1].[Id] AS [Id2], [t1].[ProductColorId] AS [ProductColorId0], [t1].[SizeId], [t1].[StockQty], [t1].[Id0] AS [Id00], [t1].[Name] AS [Name0], [t1].[SortOrder]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN [ProductImage] AS [p1] ON [p0].[Id] = [p1].[ProductColorId]
+    LEFT JOIN (
+        SELECT [p2].[Id], [p2].[ProductColorId], [p2].[SizeId], [p2].[StockQty], [s].[Id] AS [Id0], [s].[Name], [s].[SortOrder]
+        FROM [ProductVariant] AS [p2]
+        INNER JOIN [Sizes] AS [s] ON [p2].[SizeId] = [s].[Id]
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[Id], [t].[Id0], [t].[Id1], [t].[Id2], [t0].[Id], [t0].[Id0], [t0].[DisplayOrder], [t0].[Id1], [t0].[SortOrder], [t0].[Id2]
+2026-07-27 09:57:10.320 +03:00 [INF] Executed DbCommand (75ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 09:57:56.447 +03:00 [WRN] BusinessException: Invalid Email or Password
+2026-07-27 09:59:18.549 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 09:59:18.659 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 09:59:18.669 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 09:59:18.676 +03:00 [INF] Hosting environment: Development
+2026-07-27 09:59:18.681 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 09:59:55.830 +03:00 [INF] Executed DbCommand (136ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 10:00:09.623 +03:00 [INF] Executed DbCommand (86ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 10:04:07.377 +03:00 [INF] Executed DbCommand (149ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 10:04:07.670 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-27 10:04:07.915 +03:00 [INF] Executed DbCommand (202ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 10:05:16.146 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 10:05:16.282 +03:00 [INF] Executed DbCommand (118ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 10:06:22.019 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 10:06:22.080 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 10:06:22.089 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 10:06:22.094 +03:00 [INF] Hosting environment: Development
+2026-07-27 10:06:22.099 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 10:06:44.066 +03:00 [INF] Executed DbCommand (103ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 10:06:44.696 +03:00 [INF] Executed DbCommand (41ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 10:07:47.116 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 10:07:47.324 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-27 10:07:47.510 +03:00 [INF] Executed DbCommand (154ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:26:52.339 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 20:26:52.520 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 20:26:52.536 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 20:26:52.544 +03:00 [INF] Hosting environment: Development
+2026-07-27 20:26:52.551 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 20:27:28.165 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 20:27:28.343 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 20:27:28.362 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 20:27:28.371 +03:00 [INF] Hosting environment: Development
+2026-07-27 20:27:28.380 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 20:30:20.226 +03:00 [INF] Executed DbCommand (816ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 20:30:21.865 +03:00 [INF] Executed DbCommand (54ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 20:30:50.363 +03:00 [INF] Executed DbCommand (48ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:30:50.746 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-27 20:30:50.968 +03:00 [INF] Executed DbCommand (148ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:31:14.610 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 20:31:15.113 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 20:31:31.226 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:31:31.331 +03:00 [INF] Executed DbCommand (80ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:32:10.494 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:32:10.573 +03:00 [INF] Executed DbCommand (59ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:32:28.795 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:32:28.822 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:32:30.803 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:32:30.826 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]
+2026-07-27 20:37:31.546 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-27 20:37:31.673 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-27 20:37:31.700 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-27 20:37:31.709 +03:00 [INF] Hosting environment: Development
+2026-07-27 20:37:31.719 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-27 20:38:23.937 +03:00 [INF] Executed DbCommand (177ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-07-27 20:38:25.158 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-07-27 20:39:12.996 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Products] AS [p]
+WHERE [p].[IsActive] = CAST(1 AS bit)
+2026-07-27 20:39:13.344 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-07-27 20:39:13.732 +03:00 [INF] Executed DbCommand (335ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CategoryId], [t].[CreatedAt], [t].[Description], [t].[DiscountId], [t].[GenderId], [t].[IsActive], [t].[Name], [t].[Price], [t].[UpdatedAt], [c].[Id], [c].[Description], [c].[ImgUrl], [c].[Name], [c].[ParentCategoryId], [g].[Id], [g].[Name], [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value], [t0].[Id], [t0].[ColorId], [t0].[productId], [t0].[Id0], [t0].[Hexcode], [t0].[Name], [t0].[Id1], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId]
+FROM (
+    SELECT [p].[Id], [p].[CategoryId], [p].[CreatedAt], [p].[Description], [p].[DiscountId], [p].[GenderId], [p].[IsActive], [p].[Name], [p].[Price], [p].[UpdatedAt]
+    FROM [Products] AS [p]
+    WHERE [p].[IsActive] = CAST(1 AS bit)
+    ORDER BY [p].[CreatedAt] DESC
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+INNER JOIN [Categories] AS [c] ON [t].[CategoryId] = [c].[Id]
+LEFT JOIN [Genders] AS [g] ON [t].[GenderId] = [g].[Id]
+LEFT JOIN [Discounts] AS [d] ON [t].[DiscountId] = [d].[Id]
+LEFT JOIN (
+    SELECT [p0].[Id], [p0].[ColorId], [p0].[productId], [c0].[Id] AS [Id0], [c0].[Hexcode], [c0].[Name], [t1].[Id] AS [Id1], [t1].[DisplayOrder], [t1].[ImageUrl], [t1].[IsPrimary], [t1].[ProductColorId]
+    FROM [ProductColor] AS [p0]
+    INNER JOIN [Colors] AS [c0] ON [p0].[ColorId] = [c0].[Id]
+    LEFT JOIN (
+        SELECT [p1].[Id], [p1].[DisplayOrder], [p1].[ImageUrl], [p1].[IsPrimary], [p1].[ProductColorId]
+        FROM [ProductImage] AS [p1]
+        WHERE [p1].[IsPrimary] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[Id] = [t1].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[productId]
+ORDER BY [t].[CreatedAt] DESC, [t].[Id], [c].[Id], [g].[Id], [d].[Id], [t0].[Id], [t0].[Id0]

@@ -1,0 +1,15 @@
+D:\Web Course\Projects\ECommerce\ECommerce.Application\bin\Debug\net8.0\ECommerce.Application.deps.json
+D:\Web Course\Projects\ECommerce\ECommerce.Application\bin\Debug\net8.0\ECommerce.Application.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Application\bin\Debug\net8.0\ECommerce.Application.pdb
+D:\Web Course\Projects\ECommerce\ECommerce.Application\bin\Debug\net8.0\ECommerce.Domain.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Application\bin\Debug\net8.0\ECommerce.Domain.pdb
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.csproj.AssemblyReference.cache
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.AssemblyInfoInputs.cache
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.AssemblyInfo.cs
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.csproj.CoreCompileInputs.cache
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.csproj.CopyComplete
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\refint\ECommerce.Application.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ECommerce.Application.pdb
+D:\Web Course\Projects\ECommerce\ECommerce.Application\obj\Debug\net8.0\ref\ECommerce.Application.dll

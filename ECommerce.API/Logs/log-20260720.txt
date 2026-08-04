@@ -1,0 +1,40 @@
+2026-07-20 18:51:20.731 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-20 18:51:20.769 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-20 18:51:20.775 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-20 18:51:20.776 +03:00 [INF] Hosting environment: Development
+2026-07-20 18:51:20.777 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-20 18:53:44.483 +03:00 [INF] Executed DbCommand (281ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value]
+FROM [Discounts] AS [d]
+WHERE [d].[Id] = @__p_0
+2026-07-20 18:53:44.952 +03:00 [WRN] NotFoundException: Discount with ID 10 is not found
+2026-07-20 19:34:39.959 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-20 19:34:39.992 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-20 19:34:40.019 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-20 19:34:40.021 +03:00 [INF] Hosting environment: Development
+2026-07-20 19:34:40.022 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-20 19:35:08.710 +03:00 [INF] Executed DbCommand (204ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value]
+FROM [Discounts] AS [d]
+WHERE [d].[Id] = @__p_0
+2026-07-20 19:35:08.988 +03:00 [WRN] NotFoundException: Discount with ID 10 is not found
+2026-07-20 19:37:38.630 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-20 19:37:38.658 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-20 19:37:38.663 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-20 19:37:38.664 +03:00 [INF] Hosting environment: Development
+2026-07-20 19:37:38.665 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-20 19:37:48.264 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value]
+FROM [Discounts] AS [d]
+WHERE [d].[Id] = @__p_0
+2026-07-20 19:37:48.288 +03:00 [WRN] NotFoundException: Discount with ID 10 is not found
+2026-07-20 19:41:04.913 +03:00 [INF] Now listening on: https://localhost:7073
+2026-07-20 19:41:04.944 +03:00 [INF] Now listening on: http://localhost:5278
+2026-07-20 19:41:04.948 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-20 19:41:04.949 +03:00 [INF] Hosting environment: Development
+2026-07-20 19:41:04.951 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-07-20 19:41:12.100 +03:00 [INF] Executed DbCommand (124ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[Description], [d].[DiscountType], [d].[EndDate], [d].[IsActive], [d].[MaxDiscountAmount], [d].[Name], [d].[StartDate], [d].[Value]
+FROM [Discounts] AS [d]
+WHERE [d].[Id] = @__p_0
+2026-07-20 19:41:12.136 +03:00 [WRN] NotFoundException: Discount with ID 10 is not found

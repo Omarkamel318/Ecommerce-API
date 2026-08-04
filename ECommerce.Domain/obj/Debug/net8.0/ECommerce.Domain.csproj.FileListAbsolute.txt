@@ -1,0 +1,11 @@
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\bin\Debug\net8.0\ECommerce.Domain.deps.json
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\bin\Debug\net8.0\ECommerce.Domain.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\bin\Debug\net8.0\ECommerce.Domain.pdb
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.AssemblyInfoInputs.cache
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.AssemblyInfo.cs
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.csproj.CoreCompileInputs.cache
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\refint\ECommerce.Domain.dll
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ECommerce.Domain.pdb
+D:\Web Course\Projects\ECommerce\ECommerce.Domain\obj\Debug\net8.0\ref\ECommerce.Domain.dll

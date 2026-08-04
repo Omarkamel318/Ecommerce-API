@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "sxMAYl9W445XfctgXTPn8uKsiEtI9rFA0Qe6r4/gzaTja4lRIUenCqW/OUmXQOMzTo82dWhS+jwLxIb2X0TMfA==",
+  "success": true,
+  "projectFilePath": "D:\\Web Course\\Projects\\ECommerce\\ECommerce.Application\\ECommerce.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\OWNER\\.nuget\\packages\\automapper\\12.0.0\\automapper.12.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.0\\automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.1.1\\fluentvalidation.dependencyinjectionextensions.12.1.1.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\6.0.0\\microsoft.extensions.dependencyinjection.abstractions.6.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\microsoft.extensions.options\\6.0.0\\microsoft.extensions.options.6.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\microsoft.extensions.primitives\\6.0.0\\microsoft.extensions.primitives.6.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\sharpgrip.fluentvalidation.autovalidation.mvc\\2.0.0\\sharpgrip.fluentvalidation.autovalidation.mvc.2.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\sharpgrip.fluentvalidation.autovalidation.shared\\2.0.0\\sharpgrip.fluentvalidation.autovalidation.shared.2.0.0.nupkg.sha512",
+    "C:\\Users\\OWNER\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
