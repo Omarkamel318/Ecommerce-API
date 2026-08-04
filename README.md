@@ -178,25 +178,3 @@ src/
 └── ECommerce.API/             # Controllers, middleware, DI composition
 ```
 
-## Roadmap
-
-- [ ] Reviews & Wishlist module
-- [ ] Refresh token reuse (theft) detection
-- [ ] Optimistic concurrency on stock (`RowVersion`) to close the checkout race condition
-- [ ] Payment gateway integration
-
-## License
-
-Distributed under the MIT License. See `LICENSE` for details.
-
-## Contact
-
-**Omar** — .NET Backend Developer
-
-<!-- Add your LinkedIn / email / portfolio link here -->
-- LinkedIn: `<your LinkedIn URL>`
-- Email: `<your email>`
-
----
-
-*Built as part of a full-stack .NET training program and extended independently as a portfolio project.*
