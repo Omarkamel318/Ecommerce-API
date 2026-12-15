@@ -1,0 +1,408 @@
+2026-08-17 10:44:02.804 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 10:44:02.932 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 10:44:02.943 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 10:44:02.949 +03:00 [INF] Hosting environment: Development
+2026-08-17 10:44:02.954 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 10:47:26.933 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 10:47:27.049 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 10:47:27.062 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 10:47:27.067 +03:00 [INF] Hosting environment: Development
+2026-08-17 10:47:27.071 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 10:48:22.973 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 10:48:23.027 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 10:48:23.034 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 10:48:23.039 +03:00 [INF] Hosting environment: Development
+2026-08-17 10:48:23.043 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 10:49:48.586 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 10:49:48.795 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 10:49:48.803 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 10:50:09.238 +03:00 [INF] Executed DbCommand (417ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 10:51:34.198 +03:00 [INF] Executed DbCommand (178ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-17 10:51:35.952 +03:00 [INF] Executed DbCommand (118ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-08-17 10:51:38.193 +03:00 [INF] Executed DbCommand (51ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Boolean), @p4='?' (DbType = Boolean), @p5='?' (Size = 104) (DbType = AnsiString)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [RefreshTokens] ([UserId], [CreatedAt], [ExpireAt], [IsRevoked], [IsUsed], [Token])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-08-17 10:52:59.219 +03:00 [INF] Executed DbCommand (58ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:12:01.568 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 11:12:01.667 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 11:12:01.672 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 11:12:01.675 +03:00 [INF] Hosting environment: Development
+2026-08-17 11:12:01.677 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 11:13:13.567 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 11:13:13.887 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:13:13.899 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:13:17.368 +03:00 [INF] Executed DbCommand (288ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-17 11:13:18.522 +03:00 [INF] Executed DbCommand (52ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2026-08-17 11:13:19.366 +03:00 [INF] Executed DbCommand (39ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Boolean), @p4='?' (DbType = Boolean), @p5='?' (Size = 104) (DbType = AnsiString)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [RefreshTokens] ([UserId], [CreatedAt], [ExpireAt], [IsRevoked], [IsUsed], [Token])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-08-17 11:14:12.753 +03:00 [INF] Executed DbCommand (38ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:17:11.065 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 11:17:11.222 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 11:17:11.242 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 11:17:11.254 +03:00 [INF] Hosting environment: Development
+2026-08-17 11:17:11.264 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 11:22:06.894 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 11:22:07.054 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 11:22:07.105 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 11:22:07.114 +03:00 [INF] Hosting environment: Development
+2026-08-17 11:22:07.124 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 11:23:24.999 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 11:23:25.180 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:23:25.188 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:23:27.543 +03:00 [INF] Executed DbCommand (286ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[UserId] = @__userId_0
+2026-08-17 11:25:39.561 +03:00 [INF] Executed DbCommand (99ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[UserId] = @__userId_0
+2026-08-17 11:29:06.799 +03:00 [INF] Executed DbCommand (101ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[Id], [p].[ProductColorId], [p].[SizeId], [p].[StockQty]
+FROM [ProductVariant] AS [p]
+WHERE [p].[Id] = @__p_0
+2026-08-17 11:29:36.736 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:29:39.762 +03:00 [INF] Executed DbCommand (343ms) [Parameters=[@p0='?' (Size = 36), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Carts] ([GuestId], [UserId])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1);
+2026-08-17 11:30:32.896 +03:00 [INF] Executed DbCommand (139ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [CartItems] ([CartId], [ProductVariantId], [Quantity])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2);
+2026-08-17 11:31:22.990 +03:00 [INF] Executed DbCommand (174ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:32:02.532 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:33:01.277 +03:00 [INF] Executed DbCommand (32ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:37:09.585 +03:00 [INF] Executed DbCommand (78ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+FROM [Carts] AS [c]
+WHERE [c].[GuestId] = @__guestId_0
+2026-08-17 11:39:18.134 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 11:39:18.271 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 11:39:18.288 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 11:39:18.324 +03:00 [INF] Hosting environment: Development
+2026-08-17 11:39:18.348 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 11:39:36.286 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 11:39:36.505 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:39:36.513 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:39:40.446 +03:00 [INF] Executed DbCommand (352ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN [CartItems] AS [c0] ON [t].[Id] = [c0].[CartId]
+ORDER BY [t].[Id]
+2026-08-17 11:59:38.216 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 11:59:38.313 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 11:59:38.326 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 11:59:38.333 +03:00 [INF] Hosting environment: Development
+2026-08-17 11:59:38.340 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 11:59:54.242 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 11:59:54.509 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:59:54.518 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 11:59:55.883 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-08-17 11:59:57.439 +03:00 [INF] Executed DbCommand (436ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [p2].[Id] AS [Id5], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4]
+2026-08-17 12:02:15.254 +03:00 [INF] Executed DbCommand (132ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [p2].[Id] AS [Id5], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4]
+2026-08-17 12:02:33.115 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [p2].[Id] AS [Id5], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4]
+2026-08-17 12:06:13.372 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 12:06:13.461 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 12:06:13.473 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 12:06:13.480 +03:00 [INF] Hosting environment: Development
+2026-08-17 12:06:13.487 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 12:06:30.493 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 12:06:30.677 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 12:06:30.688 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 12:06:32.232 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-08-17 12:06:33.464 +03:00 [INF] Executed DbCommand (341ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]
+2026-08-17 12:07:02.999 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[Id], [p].[ProductColorId], [p].[SizeId], [p].[StockQty]
+FROM [ProductVariant] AS [p]
+WHERE [p].[Id] = @__p_0
+2026-08-17 12:07:03.140 +03:00 [INF] Executed DbCommand (105ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]
+2026-08-17 12:07:03.797 +03:00 [INF] Executed DbCommand (154ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [CartItems] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-17 12:09:05.367 +03:00 [INF] Now listening on: https://localhost:7073
+2026-08-17 12:09:05.481 +03:00 [INF] Now listening on: http://localhost:5278
+2026-08-17 12:09:05.491 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-17 12:09:05.495 +03:00 [INF] Hosting environment: Development
+2026-08-17 12:09:05.498 +03:00 [INF] Content root path: D:\Web Course\Projects\ECommerce\ECommerce.API
+2026-08-17 12:09:23.585 +03:00 [WRN] Entity 'Product' has a global query filter defined and is the required end of a relationship with the entity 'ProductColor'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-08-17 12:09:23.919 +03:00 [WRN] No store type was specified for the decimal property 'TotalAmount' on entity type 'Order'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 12:09:23.932 +03:00 [WRN] No store type was specified for the decimal property 'LinePrice' on entity type 'OrderItem'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-08-17 12:09:26.862 +03:00 [INF] Executed DbCommand (153ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[Id], [p].[ProductColorId], [p].[SizeId], [p].[StockQty]
+FROM [ProductVariant] AS [p]
+WHERE [p].[Id] = @__p_0
+2026-08-17 12:09:27.490 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-08-17 12:09:27.612 +03:00 [INF] Executed DbCommand (89ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]
+2026-08-17 12:09:28.581 +03:00 [INF] Executed DbCommand (68ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [CartItems] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-17 12:09:44.969 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[Id], [p].[ProductColorId], [p].[SizeId], [p].[StockQty]
+FROM [ProductVariant] AS [p]
+WHERE [p].[Id] = @__p_0
+2026-08-17 12:09:45.024 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]
+2026-08-17 12:09:45.148 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [CartItems] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-17 12:10:43.439 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[Id], [p].[ProductColorId], [p].[SizeId], [p].[StockQty]
+FROM [ProductVariant] AS [p]
+WHERE [p].[Id] = @__p_0
+2026-08-17 12:10:43.582 +03:00 [INF] Executed DbCommand (114ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]
+2026-08-17 12:10:44.525 +03:00 [WRN] BusinessException: The required quantity is greater than stock quantity
+2026-08-17 12:12:52.675 +03:00 [INF] Executed DbCommand (151ms) [Parameters=[@__guestId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[GuestId], [t].[UserId], [t0].[Id], [t0].[CartId], [t0].[ProductVariantId], [t0].[Quantity], [t0].[Id0], [t0].[ProductColorId], [t0].[SizeId], [t0].[StockQty], [t0].[Id1], [t0].[Name], [t0].[SortOrder], [t0].[Id2], [t0].[ColorId], [t0].[ProductId], [t0].[productId0], [t0].[Id3], [t0].[Hexcode], [t0].[Name0], [t0].[Id4], [t0].[CategoryId], [t0].[CreatedAt], [t0].[Description], [t0].[DiscountId], [t0].[GenderId], [t0].[IsActive], [t0].[Name1], [t0].[Price], [t0].[UpdatedAt], [t0].[Id5], [t0].[Description0], [t0].[DiscountType], [t0].[EndDate], [t0].[IsActive0], [t0].[MaxDiscountAmount], [t0].[Name2], [t0].[StartDate], [t0].[Value], [t0].[Id6], [t0].[DisplayOrder], [t0].[ImageUrl], [t0].[IsPrimary], [t0].[ProductColorId0]
+FROM (
+    SELECT TOP(1) [c].[Id], [c].[GuestId], [c].[UserId]
+    FROM [Carts] AS [c]
+    WHERE [c].[GuestId] = @__guestId_0
+) AS [t]
+LEFT JOIN (
+    SELECT [c0].[Id], [c0].[CartId], [c0].[ProductVariantId], [c0].[Quantity], [p].[Id] AS [Id0], [p].[ProductColorId], [p].[SizeId], [p].[StockQty], [s].[Id] AS [Id1], [s].[Name], [s].[SortOrder], [p0].[Id] AS [Id2], [p0].[ColorId], [p0].[ProductId], [p0].[productId] AS [productId0], [c1].[Id] AS [Id3], [c1].[Hexcode], [c1].[Name] AS [Name0], [t1].[Id] AS [Id4], [t1].[CategoryId], [t1].[CreatedAt], [t1].[Description], [t1].[DiscountId], [t1].[GenderId], [t1].[IsActive], [t1].[Name] AS [Name1], [t1].[Price], [t1].[UpdatedAt], [d].[Id] AS [Id5], [d].[Description] AS [Description0], [d].[DiscountType], [d].[EndDate], [d].[IsActive] AS [IsActive0], [d].[MaxDiscountAmount], [d].[Name] AS [Name2], [d].[StartDate], [d].[Value], [p2].[Id] AS [Id6], [p2].[DisplayOrder], [p2].[ImageUrl], [p2].[IsPrimary], [p2].[ProductColorId] AS [ProductColorId0]
+    FROM [CartItems] AS [c0]
+    INNER JOIN [ProductVariant] AS [p] ON [c0].[ProductVariantId] = [p].[Id]
+    INNER JOIN [Sizes] AS [s] ON [p].[SizeId] = [s].[Id]
+    INNER JOIN [ProductColor] AS [p0] ON [p].[ProductColorId] = [p0].[Id]
+    INNER JOIN [Colors] AS [c1] ON [p0].[ColorId] = [c1].[Id]
+    INNER JOIN (
+        SELECT [p1].[Id], [p1].[CategoryId], [p1].[CreatedAt], [p1].[Description], [p1].[DiscountId], [p1].[GenderId], [p1].[IsActive], [p1].[Name], [p1].[Price], [p1].[UpdatedAt]
+        FROM [Products] AS [p1]
+        WHERE [p1].[IsActive] = CAST(1 AS bit)
+    ) AS [t1] ON [p0].[ProductId] = [t1].[Id]
+    LEFT JOIN [Discounts] AS [d] ON [t1].[DiscountId] = [d].[Id]
+    LEFT JOIN [ProductImage] AS [p2] ON [p0].[Id] = [p2].[ProductColorId]
+) AS [t0] ON [t].[Id] = [t0].[CartId]
+ORDER BY [t].[Id], [t0].[Id], [t0].[Id0], [t0].[Id1], [t0].[Id2], [t0].[Id3], [t0].[Id4], [t0].[Id5]

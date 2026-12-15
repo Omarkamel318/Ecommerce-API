@@ -183,3 +183,4 @@ D:\Web Course\Projects\ECommerce\ECommerce.API\bin\Debug\net8.0\Microsoft.AspNet
 D:\Web Course\Projects\ECommerce\ECommerce.API\bin\Debug\net8.0\Microsoft.Bcl.Cryptography.dll
 D:\Web Course\Projects\ECommerce\ECommerce.API\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
 D:\Web Course\Projects\ECommerce\ECommerce.API\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+D:\Web Course\Projects\ECommerce\ECommerce.API\obj\Debug\net8.0\ECommerce.API.sourcelink.json

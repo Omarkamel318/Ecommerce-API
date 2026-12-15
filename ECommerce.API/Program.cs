@@ -4,8 +4,10 @@ using ECommerce.Application;
 using ECommerce.Application.IRepository;
 using ECommerce.Application.IServices;
 using ECommerce.Application.IServices.Auth;
+using ECommerce.Application.IServices.Carts;
 using ECommerce.Application.IServices.Products;
 using ECommerce.Application.Mapping_Profiles;
+using ECommerce.Application.Services.Carts;
 using ECommerce.Application.Services.Products;
 using ECommerce.Application.Validators;
 using ECommerce.Infrastructure;
@@ -57,6 +59,7 @@ namespace ECommerce.API
             builder.Services.AddScoped<IDiscountService, DiscountService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<ICartService, CartService>();
             //********************************* validation **********************
             builder.Services.AddValidatorsFromAssemblyContaining<ProductRequestValidator>();
 
